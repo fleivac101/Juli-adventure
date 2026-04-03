@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🌍 Juli Aventura de Banderas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#ffd83d; --orange:#ff8c37; --pink:#ff6fb4;
+  --green:#3ecf5e;  --blue:#3b9eff;   --purple:#a855f7;
+  --red:#ff4f4f;    --sky:#fff9f0;    --cream:#fff8ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--sky);min-height:100vh;overflow-x:hidden}
+
+/* BG DECO */
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-deco span{position:absolute;opacity:.12;animation:bgFloat linear infinite}
+@keyframes bgFloat{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-120px) rotate(360deg)}}
+
+/* APP */
+.app{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:12px 12px 80px}
+.screen{display:none}.screen.active{display:block}
+
+/* ══ NAME SCREEN ══════════════════════════════ */
+.name-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.name-logo{font-family:‘Bubblegum Sans’,cursive;font-size:clamp(2rem,7vw,3.5rem);color:var(–red);text-shadow:0 5px 0 #c0392b;margin-bottom:6px}
+.name-logo span{color:var(–blue)}
+.name-explorer{font-size:90px;animation:explorerBob 1.8s ease-in-out infinite;display:block;margin-bottom:12px}
+@keyframes explorerBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.name-card{background:#fff;border-radius:28px;padding:28px 24px;max-width:380px;width:100%;box-shadow:0 10px 0 #e5e7eb;border:3px solid var(–yellow)}
+.name-card h2{font-family:‘Bubblegum Sans’,cursive;font-size:1.8rem;color:#1e293b;margin-bottom:6px}
+.name-card p{color:#64748b;font-weight:700;font-size:.95rem;margin-bottom:18px}
+.name-input{width:100%;padding:14px 18px;border-radius:16px;border:3px solid #bae6fd;font-family:‘Bubblegum Sans’,cursive;font-size:1.4rem;text-align:center;outline:none;color:#1e293b;transition:border-color .2s;background:#f0f9ff}
+.name-input:focus{border-color:var(–blue)}
+.name-btn{margin-top:14px;width:100%;border:none;border-radius:18px;padding:15px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-family:‘Bubblegum Sans’,cursive;font-size:1.5rem;cursor:pointer;box-shadow:0 7px 0 #14532d;transition:transform .12s,box-shadow .12s}
+.name-btn:hover{transform:translateY(-3px);box-shadow:0 10px 0 #14532d}
+.name-btn:active{transform:translateY(2px);box-shadow:0 4px 0 #14532d}
+
+/* ══ HOME ══════════════════════════════════════ */
+.passport-book{background:linear-gradient(135deg,#1a3a6b,#2563eb);border-radius:22px;padding:16px 20px;margin-bottom:18px;box-shadow:0 10px 0 #1e3a8a,0 14px 24px rgba(0,0,0,.25);color:#fff;position:relative;overflow:hidden}
+.passport-book::before{content:””;position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.06)}
+.passport-tag{font-family:‘Bubblegum Sans’,cursive;font-size:.9rem;opacity:.7;letter-spacing:2px}
+.passport-name{font-family:‘Bubblegum Sans’,cursive;font-size:1.9rem;margin:2px 0}
+.xp-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.xp-level{font-family:‘Bubblegum Sans’,cursive;font-size:1.1rem;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.xp-bar-bg{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.xp-bar{height:100%;background:linear-gradient(90deg,var(–yellow),var(–orange));border-radius:999px;transition:width .8s cubic-bezier(.34,1.56,.64,1)}
+.xp-label{font-size:.75rem;opacity:.65;margin-top:3px;font-weight:700}
+.passport-stats{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.pstat{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 12px;font-size:.8rem;font-weight:800}
+
+/* MODE SELECTOR */
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.mode-card{border:none;border-radius:20px;padding:18px 14px;cursor:pointer;text-align:center;box-shadow:0 7px 0 rgba(0,0,0,.15);transition:transform .18s,box-shadow .18s;font-family:‘Bubblegum Sans’,cursive}
+.mode-card:hover{transform:translateY(-4px);box-shadow:0 11px 0 rgba(0,0,0,.15)}
+.mode-card:active{transform:translateY(2px);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.mode-icon{font-size:2.6rem;display:block;margin-bottom:6px}
+.mode-name{font-size:1.2rem;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+.mode-desc{font-family:‘Nunito’,sans-serif;font-size:.75rem;color:rgba(255,255,255,.8);font-weight:700;margin-top:4px}
+.mode-story{background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 7px 0 #4c1d95}
+.mode-classic{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 7px 0 #78350f}
+
+/* CONTINENT GRID */
+.section-title{font-family:‘Bubblegum Sans’,cursive;font-size:1.4rem;color:var(–orange);margin-bottom:10px}
+.continent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:18px}
+.cont-card{border-radius:20px;padding:14px 10px;text-align:center;cursor:pointer;border:none;transition:transform .18s,box-shadow .18s;box-shadow:0 7px 0 rgba(0,0,0,.18);position:relative;overflow:hidden;font-family:‘Bubblegum Sans’,cursive}
+.cont-card:hover:not(.cont-locked){transform:translateY(-5px);box-shadow:0 12px 0 rgba(0,0,0,.18)}
+.cont-card:active:not(.cont-locked){transform:translateY(2px);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.cont-card.cont-locked{filter:grayscale(.8) brightness(.75);cursor:not-allowed}
+.cont-icon{font-size:2.6rem;display:block;margin-bottom:5px}
+.cont-name{font-size:1rem;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+.cont-prog{font-family:‘Nunito’,sans-serif;font-size:.72rem;color:rgba(255,255,255,.85);font-weight:800;margin-top:3px}
+.cont-lock{position:absolute;top:7px;right:9px;font-size:1.1rem}
+.cont-america{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.cont-europe{background:linear-gradient(135deg,#3b9eff,#1d4ed8)}
+.cont-asia{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.cont-africa{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.cont-oceania{background:linear-gradient(135deg,#06b6d4,#0e7490)}
+
+/* ALBUM PREVIEW */
+.album-preview{background:#fff;border-radius:20px;padding:14px;box-shadow:0 6px 0 #e5e7eb;border:3px solid var(–yellow);margin-bottom:16px}
+.album-grid{display:flex;flex-wrap:wrap;gap:8px}
+.figurita{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;border:3px solid #e5e7eb;background:#f8fafc;transition:transform .2s}
+.figurita.collected{border-color:#fbbf24;background:linear-gradient(135deg,#fffbeb,#fef9c3);box-shadow:0 3px 8px rgba(251,191,36,.3);transform:scale(1.06)}
+.figurita.mystery{filter:grayscale(1) brightness(.45)}
+
+/* ══ STORY MODE ════════════════════════════════ */
+.story-header{background:linear-gradient(135deg,#4c1d95,#7c3aed);border-radius:20px;padding:14px 16px;margin-bottom:14px;color:#fff;box-shadow:0 6px 0 #3b0764}
+.story-title{font-family:‘Bubblegum Sans’,cursive;font-size:1.5rem}
+.story-sub{font-size:.85rem;font-weight:700;opacity:.75;margin-top:3px}
+.story-animals{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.story-animal{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:3px solid rgba(255,255,255,.2);transition:all .3s}
+.story-animal.rescued{background:rgba(255,255,255,.25);border-color:var(–yellow);box-shadow:0 0 12px rgba(255,216,61,.5)}
+.story-animal.current{animation:animalPulse 1.2s ease-in-out infinite;border-color:#fff}
+@keyframes animalPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+/* ══ CUTSCENE ══════════════════════════════════ */
+.cutscene-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.cutscene-overlay.show{opacity:1;pointer-events:all}
+.cutscene-box{background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:28px;padding:32px 24px;max-width:380px;width:90%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);border:3px solid rgba(255,255,255,.1)}
+.cutscene-animal{font-size:80px;animation:animalRescue .8s cubic-bezier(.34,1.56,.64,1);display:block;margin-bottom:12px}
+@keyframes animalRescue{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.cutscene-title{font-family:‘Bubblegum Sans’,cursive;font-size:2rem;color:var(–yellow);margin-bottom:8px}
+.cutscene-text{color:rgba(255,255,255,.8);font-weight:700;font-size:1rem;line-height:1.5;margin-bottom:20px}
+.cutscene-btn{border:none;border-radius:18px;padding:13px 28px;background:linear-gradient(135deg,var(–yellow),var(–orange));color:#7c2d12;font-family:‘Bubblegum Sans’,cursive;font-size:1.3rem;cursor:pointer;box-shadow:0 6px 0 #92400e;transition:transform .12s}
+.cutscene-btn:hover{transform:translateY(-2px)}.cutscene-btn:active{transform:translateY(2px)}
+
+/* ══ GAME SCREEN ═══════════════════════════════ */
+.game-header{background:linear-gradient(135deg,#1a3a6b,#2563eb);border-radius:20px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 0 #1e3a8a}
+.game-header-left{flex:1;min-width:0}
+.game-cont-name{font-family:‘Bubblegum Sans’,cursive;font-size:1.3rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-prog-bg{height:13px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin-top:4px}
+.game-prog-fill{height:100%;background:linear-gradient(90deg,var(–yellow),var(–orange));border-radius:999px;transition:width .4s cubic-bezier(.34,1.56,.64,1)}
+.game-prog-label{font-size:.7rem;color:rgba(255,255,255,.7);font-weight:800;margin-top:2px}
+.hud-pills{display:flex;gap:6px;flex-shrink:0}
+.hud-pill{background:rgba(255,255,255,.15);border-radius:999px;padding:5px 10px;color:#fff;font-weight:900;font-size:.85rem;white-space:nowrap}
+.hud-pill.score-pill{background:linear-gradient(135deg,var(–yellow),var(–orange));color:#7c2d12}
+.timer-ring-wrap{position:relative;width:50px;height:50px;flex-shrink:0}
+.timer-ring{transform:rotate(-90deg)}
+.timer-circle-bg{fill:none;stroke:rgba(255,255,255,.2);stroke-width:5}
+.timer-circle{fill:none;stroke:var(–green);stroke-width:5;stroke-linecap:round;stroke-dasharray:138;stroke-dashoffset:0;transition:stroke-dashoffset .8s linear,stroke .3s}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:‘Bubblegum Sans’,cursive;font-size:1rem;color:#fff}
+
+/* EXPLORER */
+.explorer-wrap{text-align:center;margin-bottom:10px}
+.explorer-face{font-size:60px;display:inline-block;transition:transform .3s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.explorer-bubble{display:inline-block;background:#fff;border-radius:18px;padding:5px 14px;font-weight:900;font-size:.9rem;color:#334155;box-shadow:0 4px 0 #e2e8f0;margin-top:4px}
+
+/* LIFELINES */
+.lifeline-row{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+.lifeline-btn{border:none;border-radius:14px;padding:8px 14px;font-family:‘Bubblegum Sans’,cursive;font-size:.95rem;cursor:pointer;display:flex;align-items:center;gap:5px;transition:transform .12s,opacity .2s;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.lifeline-btn:hover:not(:disabled){transform:translateY(-2px)}
+.lifeline-btn:active:not(:disabled){transform:translateY(1px)}
+.lifeline-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.ll-5050{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;box-shadow:0 4px 0 #4c1d95}
+.ll-hint{background:linear-gradient(135deg,#06b6d4,#0e7490);color:#fff;box-shadow:0 4px 0 #0c4a6e}
+.lifeline-count{background:rgba(255,255,255,.25);border-radius:999px;padding:1px 7px;font-size:.8rem}
+
+/* HINT DISPLAY */
+.hint-display{text-align:center;font-family:‘Bubblegum Sans’,cursive;font-size:1.3rem;color:var(–blue);letter-spacing:8px;margin-bottom:8px;min-height:28px}
+
+/* FLAG CARD */
+.flag-card{background:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 8px 0 #e2e8f0;border:3px solid var(–yellow);margin-bottom:12px}
+.flag-question{font-family:‘Bubblegum Sans’,cursive;font-size:1.4rem;color:#1e293b;margin-bottom:10px}
+.flag-display{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-radius:18px;padding:14px;margin-bottom:12px;min-height:140px;display:flex;align-items:center;justify-content:center;border:3px dashed #bae6fd}
+.flag-emoji-big{font-size:clamp(70px,18vw,115px);line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.15));animation:flagIn .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes flagIn{from{transform:scale(0) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt-btn{border:none;border-radius:16px;padding:13px 8px;font-family:‘Bubblegum Sans’,cursive;font-size:1.05rem;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .2s;box-shadow:0 5px 0 rgba(0,0,0,.15);color:#fff}
+.opt-btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.opt-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.opt-btn:disabled{cursor:not-allowed;transform:none!important}
+.opt-btn.eliminated{opacity:.18;pointer-events:none}
+.opt-btn.opt-correct{background:linear-gradient(135deg,#22c55e,#16a34a)!important;box-shadow:0 5px 0 #14532d!important;animation:correctPop .4s cubic-bezier(.34,1.56,.64,1);opacity:1!important}
+.opt-btn.opt-wrong{background:linear-gradient(135deg,#ef4444,#b91c1c)!important;box-shadow:0 5px 0 #7f1d1d!important;animation:wrongShake .4s ease}
+@keyframes correctPop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ══ PACK OVERLAY ══════════════════════════════ */
+.pack-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.pack-overlay.show{opacity:1;pointer-events:all}
+.pack-box{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:30px;padding:30px 24px;max-width:360px;width:90%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08)}
+.pack-title{font-family:‘Bubblegum Sans’,cursive;font-size:2rem;color:var(–yellow);margin-bottom:4px}
+.pack-sub{font-size:.85rem;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:18px}
+.envelope{width:150px;height:105px;margin:0 auto 18px;position:relative;cursor:pointer}
+.env-body{width:150px;height:105px;background:linear-gradient(135deg,var(–orange),#ff6b35);border-radius:12px;position:absolute;bottom:0;box-shadow:0 7px 0 #c0440a}
+.env-flap{width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-top:58px solid #ff5e1a;position:absolute;top:0;z-index:2;transform-origin:top;transition:transform .6s cubic-bezier(.34,1.2,.64,1)}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.env-card{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:110px;background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:2.3rem;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .6s .3s,opacity .4s .3s;opacity:0}
+.envelope.open .env-card{transform:translateX(-50%) translateY(-65px);opacity:1}
+.pack-fig-name{font-family:‘Bubblegum Sans’,cursive;font-size:1.4rem;color:#fff;min-height:34px;margin-bottom:6px}
+.pack-fig-desc{font-size:.82rem;color:rgba(255,255,255,.5);min-height:18px;margin-bottom:16px;font-weight:700}
+.pack-hint{font-size:.82rem;color:rgba(255,255,255,.35);font-weight:700;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:.9}}
+.pack-continue{display:none;border:none;border-radius:18px;padding:12px 26px;background:linear-gradient(135deg,var(–yellow),var(–orange));color:#7c2d12;font-family:‘Bubblegum Sans’,cursive;font-size:1.2rem;cursor:pointer;box-shadow:0 5px 0 #92400e;margin-top:12px;transition:transform .12s}
+.pack-continue:hover{transform:translateY(-2px)}.pack-continue:active{transform:translateY(2px)}
+
+/* ══ WIN ════════════════════════════════════════ */
+.win-wrap{text-align:center;padding:36px 16px}
+.win-stamp{width:150px;height:150px;margin:0 auto 14px;border-radius:50%;border:8px solid;display:flex;align-items:center;justify-content:center;font-size:74px;animation:stampIn .6s cubic-bezier(.34,1.56,.64,1);box-shadow:inset 0 0 0 4px rgba(255,255,255,.4)}
+@keyframes stampIn{from{transform:scale(3) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(-5deg);opacity:1}}
+.win-title{font-family:‘Bubblegum Sans’,cursive;font-size:2.2rem;margin:10px 0 5px}
+.win-text{font-size:1rem;color:#64748b;font-weight:700;margin-bottom:12px}
+.win-score{font-family:‘Bubblegum Sans’,cursive;font-size:2.8rem;color:var(–orange);margin:6px 0}
+.win-xp{font-family:‘Bubblegum Sans’,cursive;font-size:1.3rem;color:var(–purple);margin-bottom:16px}
+.big-btn{border:none;border-radius:18px;padding:13px 26px;color:#fff;font-family:‘Bubblegum Sans’,cursive;font-size:1.3rem;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .12s,box-shadow .12s;margin:5px}
+.big-btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.2)}.big-btn:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.big-btn.green{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 6px 0 #14532d}
+.big-btn.orange{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 6px 0 #78350f}
+.big-btn.blue{background:linear-gradient(135deg,#3b9eff,#1d4ed8);box-shadow:0 6px 0 #1e3a8a}
+.big-btn.purple{background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 6px 0 #4c1d95}
+
+/* ══ ALBUM SCREEN ═══════════════════════════════ */
+.album-screen-wrap{padding-bottom:20px}
+
+/* CONFETTI */
+.confetti-piece{position:fixed;pointer-events:none;z-index:500;width:10px;height:10px;border-radius:2px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* SCORE POP */
+.score-pop{position:fixed;pointer-events:none;z-index:400;font-family:‘Bubblegum Sans’,cursive;font-size:1.9rem;text-shadow:0 3px 8px rgba(0,0,0,.2);animation:scorePop 1.2s ease-out forwards}
+@keyframes scorePop{0%{opacity:1;transform:translateY(0) scale(.8)}40%{opacity:1;transform:translateY(-60px) scale(1.3)}100%{opacity:0;transform:translateY(-100px) scale(1)}}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:3px solid var(–yellow);padding:7px 0;display:flex;justify-content:space-around}
+.nav-btn{border:none;background:none;cursor:pointer;padding:6px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:‘Nunito’,sans-serif;font-size:.68rem;font-weight:800;color:#94a3b8;transition:color .15s,transform .15s;border-radius:12px}
+.nav-btn.active{color:var(–orange)}.nav-btn:hover{transform:translateY(-2px)}
+.nav-btn span:first-child{font-size:1.4rem}
+
+/* UTIL */
+.back-arrow{background:none;border:none;cursor:pointer;font-size:1.7rem;padding:4px;transition:transform .15s}
+.back-arrow:hover{transform:scale(1.15)}
+
+@media(max-width:500px){
+.options-grid{grid-template-columns:1fr}.opt-btn{font-size:.95rem;padding:12px 8px}
+.mode-row{grid-template-columns:1fr}.continent-grid{grid-template-columns:repeat(2,1fr)}
+.hud-pills{gap:4px}.hud-pill{padding:4px 7px;font-size:.75rem}
+}
+</style>
+
+</head>
+<body>
+
+<div class="bg-deco" id="bgDeco"></div>
+
+<!-- CUTSCENE OVERLAY -->
+
+<div class="cutscene-overlay" id="cutsceneOverlay">
+  <div class="cutscene-box">
+    <span class="cutscene-animal" id="cutsceneAnimal">🦜</span>
+    <div class="cutscene-title" id="cutsceneTitle">¡Animal rescatado!</div>
+    <div class="cutscene-text" id="cutsceneText">¡Encontraste a Loro Banderas!</div>
+    <button class="cutscene-btn" id="cutsceneBtn">¡Genial! 🎉</button>
+  </div>
+</div>
+
+<!-- PACK OVERLAY -->
+
+<div class="pack-overlay" id="packOverlay">
+  <div class="pack-box">
+    <div class="pack-title">🎁 ¡Sobre Sorpresa!</div>
+    <div class="pack-sub">Tocá el sobre para abrirlo</div>
+    <div class="envelope" id="envelope">
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="env-card" id="envCard">❓</div>
+    </div>
+    <div class="pack-fig-name" id="packFigName"></div>
+    <div class="pack-fig-desc" id="packFigDesc"></div>
+    <div class="pack-hint" id="packHint">👆 Tocá el sobre para abrirlo</div>
+    <button class="pack-continue" id="packContinue">¡Seguir jugando! 🚀</button>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- ══ NAME SCREEN ══ -->
+
+  <section id="nameScreen" class="screen active">
+    <div class="name-screen">
+      <span class="name-explorer">🧭</span>
+      <span class="name-logo">Juli<span>'s</span> Aventura</span>
+      <br>
+      <div class="name-card">
+        <h2>¿Cómo te llamás?</h2>
+        <p>Ingresá tu nombre para crear tu pasaporte explorador</p>
+        <input class="name-input" id="nameInput" type="text" maxlength="14" placeholder="Tu nombre aquí..." autocomplete="off"/>
+        <button class="name-btn" id="nameBtn">¡Empezar aventura! 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ HOME SCREEN ══ -->
+
+  <section id="homeScreen" class="screen">
+    <div class="passport-book">
+      <div class="passport-tag">✈️ PASAPORTE EXPLORADOR</div>
+      <div class="passport-name" id="passportName">Explorador</div>
+      <div class="xp-row">
+        <div class="xp-level" id="xpLevel">⭐ Aprendiz</div>
+        <div style="flex:1">
+          <div class="xp-bar-bg"><div class="xp-bar" id="xpBar" style="width:0%"></div></div>
+          <div class="xp-label" id="xpLabel">0 / 500 XP</div>
+        </div>
+      </div>
+      <div class="passport-stats">
+        <div class="pstat">🎯 <span id="pstatCorrect">0</span> correctas</div>
+        <div class="pstat">🏆 <span id="pstatBest">0</span> pts mejor</div>
+        <div class="pstat">🔥 <span id="pstatStreak">0</span> racha max</div>
+      </div>
+    </div>
+
+```
+<div class="section-title">🎮 Elegí tu modo</div>
+<div class="mode-row">
+  <button class="mode-card mode-story" onclick="startStoryMode()">
+    <span class="mode-icon">🎭</span>
+    <div class="mode-name">Modo Historia</div>
+    <div class="mode-desc">¡Rescatá animales perdidos por el mundo!</div>
+  </button>
+  <button class="mode-card mode-classic" onclick="showContinentSelect()">
+    <span class="mode-icon">🗺️</span>
+    <div class="mode-name">Modo Clásico</div>
+    <div class="mode-desc">Elegí un continente y jugá</div>
+  </button>
+</div>
+
+<div id="continentSelectWrap" style="display:none">
+  <div class="section-title">🌐 Elegí tu destino</div>
+  <div class="continent-grid" id="continentGrid"></div>
+</div>
+
+<div class="album-preview">
+  <div class="section-title" style="margin-bottom:8px">🦁 Mi Álbum</div>
+  <div class="album-grid" id="albumGrid"></div>
+</div>
+```
+
+  </section>
+
+  <!-- ══ STORY MODE SCREEN ══ -->
+
+  <section id="storyScreen" class="screen">
+    <div class="story-header">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="back-arrow" onclick="goHome()">⬅️</button>
+        <div>
+          <div class="story-title">🎭 Misión: Rescatar Animales</div>
+          <div class="story-sub">¡Los animales del mundo están perdidos! Encontralos respondiendo banderas</div>
+        </div>
+      </div>
+      <div class="story-animals" id="storyAnimalsRow"></div>
+    </div>
+    <div id="storyMissionCard" style="background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 0 #e2e8f0;border:3px solid #e0e7ff;text-align:center">
+      <div style="font-size:3.5rem;margin-bottom:8px" id="missionAnimalBig">🦜</div>
+      <div style="font-family:'Bubblegum Sans',cursive;font-size:1.4rem;color:#1e293b;margin-bottom:6px" id="missionTitle">¡Rescatá al Loro!</div>
+      <div style="font-size:.9rem;color:#64748b;font-weight:700;margin-bottom:14px" id="missionDesc">Respondé 10 banderas de América para rescatarlo</div>
+      <button class="big-btn purple" id="startMissionBtn">¡Empezar misión! 🚀</button>
+    </div>
+  </section>
+
+  <!-- ══ GAME SCREEN ══ -->
+
+  <section id="gameScreen" class="screen">
+    <div class="game-header">
+      <button class="back-arrow" onclick="confirmGoHome()">⬅️</button>
+      <div class="game-header-left">
+        <div class="game-cont-name" id="gameContinentName">América</div>
+        <div class="game-prog-bg"><div class="game-prog-fill" id="gameProgFill" style="width:0%"></div></div>
+        <div class="game-prog-label" id="gameProgLabel">0 / 15</div>
+      </div>
+      <div class="hud-pills">
+        <div class="hud-pill" id="hudLives">❤️❤️❤️</div>
+        <div class="hud-pill score-pill">⭐ <span id="hudScore">0</span></div>
+      </div>
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" width="50" height="50">
+          <circle class="timer-circle-bg" cx="25" cy="25" r="22"/>
+          <circle class="timer-circle" id="timerCircle" cx="25" cy="25" r="22"/>
+        </svg>
+        <div class="timer-num" id="timerNum">12</div>
+      </div>
+    </div>
+
+```
+<div class="explorer-wrap">
+  <div class="explorer-face" id="explorerFace">🧭</div>
+  <div><div class="explorer-bubble" id="explorerBubble">¡Vamos a explorar! 🗺️</div></div>
+</div>
+
+<!-- LIFELINES -->
+<div class="lifeline-row">
+  <button class="lifeline-btn ll-5050" id="ll5050Btn" onclick="useLifeline5050()">
+    <span>✂️</span> 50/50 <span class="lifeline-count" id="ll5050Count">×2</span>
+  </button>
+  <button class="lifeline-btn ll-hint" id="llHintBtn" onclick="useLifelineHint()">
+    <span>💡</span> Pista <span class="lifeline-count" id="llHintCount">×2</span>
+  </button>
+</div>
+<div class="hint-display" id="hintDisplay"></div>
+
+<div class="flag-card">
+  <div class="flag-question">¿De qué país es esta bandera?</div>
+  <div class="flag-display"><div class="flag-emoji-big" id="flagEmoji">🏳️</div></div>
+  <div class="options-grid" id="optionsGrid"></div>
+</div>
+```
+
+  </section>
+
+  <!-- ══ WIN SCREEN ══ -->
+
+  <section id="winScreen" class="screen">
+    <div class="win-wrap">
+      <div class="win-stamp" id="winStamp">🏆</div>
+      <div class="win-title" id="winTitle">¡Completado!</div>
+      <div class="win-text" id="winText">¡Ganaste!</div>
+      <div class="win-score" id="winScore">⭐ 0 pts</div>
+      <div class="win-xp" id="winXP">+0 XP ganados</div>
+      <div>
+        <button class="big-btn orange" id="winPackBtn">🎁 ¡Abrir sobre!</button>
+        <button class="big-btn blue" onclick="goHome()">🗺️ Volver al mapa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ALBUM SCREEN ══ -->
+
+  <section id="albumScreen" class="screen">
+    <div class="album-screen-wrap">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <button class="back-arrow" onclick="showScreen('homeScreen');setActiveNav('navHome')">⬅️</button>
+        <div class="section-title" style="margin:0">🦁 Mi Álbum Completo</div>
+      </div>
+      <div id="albumFull"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav" id="bottomNav" style="display:none">
+  <button class="nav-btn active" id="navHome" onclick="goHome();setActiveNav('navHome')">
+    <span>🗺️</span><span>Inicio</span>
+  </button>
+  <button class="nav-btn" id="navAlbum" onclick="showScreen('albumScreen');renderAlbumFull();setActiveNav('navAlbum')">
+    <span>🦁</span><span>Álbum</span>
+  </button>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+const CONTINENTS = {
+  america:{name:"América",icon:"🌎",color:"#22c55e",shadow:"#14532d",
+    mascot:"🦜",mascotName:"Loro Banderas",mascotDesc:"¡El loro que conoce todas las banderas de América! Vive en las selvas tropicales.",
+    stamp:{emoji:"🌎",border:"#22c55e",bg:"#dcfce7"},next:"europe",
+    mission:"Respondé 10 banderas de América para rescatar al Loro",
+    countries:[
+      {name:"Argentina",flag:"🇦🇷"},{name:"Bolivia",flag:"🇧🇴"},{name:"Brasil",flag:"🇧🇷"},
+      {name:"Chile",flag:"🇨🇱"},{name:"Colombia",flag:"🇨🇴"},{name:"Costa Rica",flag:"🇨🇷"},
+      {name:"Cuba",flag:"🇨🇺"},{name:"Ecuador",flag:"🇪🇨"},{name:"El Salvador",flag:"🇸🇻"},
+      {name:"Guatemala",flag:"🇬🇹"},{name:"Honduras",flag:"🇭🇳"},{name:"Jamaica",flag:"🇯🇲"},
+      {name:"México",flag:"🇲🇽"},{name:"Nicaragua",flag:"🇳🇮"},{name:"Panamá",flag:"🇵🇦"},
+      {name:"Paraguay",flag:"🇵🇾"},{name:"Perú",flag:"🇵🇪"},{name:"Rep. Dominicana",flag:"🇩🇴"},
+      {name:"Uruguay",flag:"🇺🇾"},{name:"Venezuela",flag:"🇻🇪"},{name:"Canadá",flag:"🇨🇦"},
+      {name:"EE.UU.",flag:"🇺🇸"},{name:"Haití",flag:"🇭🇹"},{name:"Bahamas",flag:"🇧🇸"},
+      {name:"Belice",flag:"🇧🇿"},{name:"Guyana",flag:"🇬🇾"},{name:"Surinam",flag:"🇸🇷"},
+      {name:"Barbados",flag:"🇧🇧"},{name:"Trinidad y Tobago",flag:"🇹🇹"},{name:"Cuba",flag:"🇨🇺"}
+    ]},
+  europe:{name:"Europa",icon:"🌍",color:"#3b9eff",shadow:"#1e3a8a",
+    mascot:"🦅",mascotName:"Águila Real",mascotDesc:"El águila que vuela sobre todos los castillos y torres de Europa.",
+    stamp:{emoji:"🌍",border:"#3b9eff",bg:"#dbeafe"},next:"asia",
+    mission:"Respondé 10 banderas de Europa para rescatar al Águila",
+    countries:[
+      {name:"Alemania",flag:"🇩🇪"},{name:"Austria",flag:"🇦🇹"},{name:"Bélgica",flag:"🇧🇪"},
+      {name:"Bulgaria",flag:"🇧🇬"},{name:"Croacia",flag:"🇭🇷"},{name:"Dinamarca",flag:"🇩🇰"},
+      {name:"España",flag:"🇪🇸"},{name:"Estonia",flag:"🇪🇪"},{name:"Finlandia",flag:"🇫🇮"},
+      {name:"Francia",flag:"🇫🇷"},{name:"Grecia",flag:"🇬🇷"},{name:"Hungría",flag:"🇭🇺"},
+      {name:"Irlanda",flag:"🇮🇪"},{name:"Italia",flag:"🇮🇹"},{name:"Noruega",flag:"🇳🇴"},
+      {name:"Países Bajos",flag:"🇳🇱"},{name:"Polonia",flag:"🇵🇱"},{name:"Portugal",flag:"🇵🇹"},
+      {name:"Reino Unido",flag:"🇬🇧"},{name:"Rep. Checa",flag:"🇨🇿"},{name:"Rumania",flag:"🇷🇴"},
+      {name:"Suecia",flag:"🇸🇪"},{name:"Suiza",flag:"🇨🇭"},{name:"Ucrania",flag:"🇺🇦"},
+      {name:"Serbia",flag:"🇷🇸"},{name:"Albania",flag:"🇦🇱"},{name:"Islandia",flag:"🇮🇸"},
+      {name:"Letonia",flag:"🇱🇻"},{name:"Lituania",flag:"🇱🇹"},{name:"Malta",flag:"🇲🇹"}
+    ]},
+  asia:{name:"Asia",icon:"🌏",color:"#f59e0b",shadow:"#78350f",
+    mascot:"🐼",mascotName:"Panda Viajero",mascotDesc:"El panda que recorrió todos los países de Asia comiendo bambú y aprendiendo idiomas.",
+    stamp:{emoji:"🌏",border:"#f59e0b",bg:"#fef9c3"},next:"africa",
+    mission:"Respondé 10 banderas de Asia para rescatar al Panda",
+    countries:[
+      {name:"Arabia Saudita",flag:"🇸🇦"},{name:"Bangladesh",flag:"🇧🇩"},{name:"China",flag:"🇨🇳"},
+      {name:"Corea del Sur",flag:"🇰🇷"},{name:"Emiratos Árabes",flag:"🇦🇪"},{name:"Filipinas",flag:"🇵🇭"},
+      {name:"India",flag:"🇮🇳"},{name:"Indonesia",flag:"🇮🇩"},{name:"Israel",flag:"🇮🇱"},
+      {name:"Japón",flag:"🇯🇵"},{name:"Jordania",flag:"🇯🇴"},{name:"Kazajistán",flag:"🇰🇿"},
+      {name:"Kuwait",flag:"🇰🇼"},{name:"Malasia",flag:"🇲🇾"},{name:"Mongolia",flag:"🇲🇳"},
+      {name:"Nepal",flag:"🇳🇵"},{name:"Pakistán",flag:"🇵🇰"},{name:"Qatar",flag:"🇶🇦"},
+      {name:"Singapur",flag:"🇸🇬"},{name:"Sri Lanka",flag:"🇱🇰"},{name:"Tailandia",flag:"🇹🇭"},
+      {name:"Vietnam",flag:"🇻🇳"},{name:"Uzbekistán",flag:"🇺🇿"},{name:"Camboya",flag:"🇰🇭"},
+      {name:"Georgia",flag:"🇬🇪"},{name:"Armenia",flag:"🇦🇲"},{name:"Turquía",flag:"🇹🇷"},
+      {name:"Omán",flag:"🇴🇲"},{name:"Myanmar",flag:"🇲🇲"},{name:"Líbano",flag:"🇱🇧"}
+    ]},
+  africa:{name:"África",icon:"🌍",color:"#ef4444",shadow:"#7f1d1d",
+    mascot:"🦁",mascotName:"León Explorador",mascotDesc:"El rey de la sabana que conoce cada rincón del continente africano.",
+    stamp:{emoji:"🦁",border:"#ef4444",bg:"#fee2e2"},next:"oceania",
+    mission:"Respondé 10 banderas de África para rescatar al León",
+    countries:[
+      {name:"Argelia",flag:"🇩🇿"},{name:"Angola",flag:"🇦🇴"},{name:"Camerún",flag:"🇨🇲"},
+      {name:"Costa de Marfil",flag:"🇨🇮"},{name:"Egipto",flag:"🇪🇬"},{name:"Etiopía",flag:"🇪🇹"},
+      {name:"Ghana",flag:"🇬🇭"},{name:"Guinea",flag:"🇬🇳"},{name:"Kenia",flag:"🇰🇪"},
+      {name:"Libia",flag:"🇱🇾"},{name:"Madagascar",flag:"🇲🇬"},{name:"Malí",flag:"🇲🇱"},
+      {name:"Marruecos",flag:"🇲🇦"},{name:"Mozambique",flag:"🇲🇿"},{name:"Namibia",flag:"🇳🇦"},
+      {name:"Nigeria",flag:"🇳🇬"},{name:"Ruanda",flag:"🇷🇼"},{name:"Senegal",flag:"🇸🇳"},
+      {name:"Sudáfrica",flag:"🇿🇦"},{name:"Tanzania",flag:"🇹🇿"},{name:"Túnez",flag:"🇹🇳"},
+      {name:"Uganda",flag:"🇺🇬"},{name:"Zambia",flag:"🇿🇲"},{name:"Zimbabue",flag:"🇿🇼"},
+      {name:"Congo",flag:"🇨🇬"},{name:"Gabón",flag:"🇬🇦"},{name:"Togo",flag:"🇹🇬"},
+      {name:"Benín",flag:"🇧🇯"},{name:"Níger",flag:"🇳🇪"},{name:"Chad",flag:"🇹🇩"}
+    ]},
+  oceania:{name:"Oceanía",icon:"🌊",color:"#06b6d4",shadow:"#0e7490",
+    mascot:"🦘",mascotName:"Canguro Aventurero",mascotDesc:"El canguro que saltó de isla en isla descubriendo Oceanía entera.",
+    stamp:{emoji:"🌊",border:"#06b6d4",bg:"#cffafe"},next:null,
+    mission:"Respondé 10 banderas de Oceanía para rescatar al Canguro",
+    countries:[
+      {name:"Australia",flag:"🇦🇺"},{name:"Fiyi",flag:"🇫🇯"},{name:"Kiribati",flag:"🇰🇮"},
+      {name:"Islas Marshall",flag:"🇲🇭"},{name:"Nauru",flag:"🇳🇷"},{name:"Nueva Zelanda",flag:"🇳🇿"},
+      {name:"Papúa Nueva Guinea",flag:"🇵🇬"},{name:"Samoa",flag:"🇼🇸"},{name:"Islas Salomón",flag:"🇸🇧"},
+      {name:"Tonga",flag:"🇹🇴"},{name:"Tuvalu",flag:"🇹🇻"},{name:"Vanuatu",flag:"🇻🇺"},
+      {name:"Timor Oriental",flag:"🇹🇱"},{name:"Palaos",flag:"🇵🇼"},{name:"Micronesia",flag:"🇫🇲"}
+    ]}
+};
+
+const FIGURITAS = [
+  {id:"loro",   emoji:"🦜",name:"Loro Banderas",   continent:"america",desc:"¡Sabe todas las banderas de América!"},
+  {id:"aguila", emoji:"🦅",name:"Águila Real",      continent:"europe", desc:"Vuela sobre los castillos de Europa"},
+  {id:"panda",  emoji:"🐼",name:"Panda Viajero",    continent:"asia",   desc:"Come bambú y aprende idiomas en Asia"},
+  {id:"leon",   emoji:"🦁",name:"León Explorador",  continent:"africa", desc:"El rey de la sabana africana"},
+  {id:"canguro",emoji:"🦘",name:"Canguro Aventurero",continent:"oceania",desc:"Salta de isla en isla"},
+  {id:"globo",  emoji:"🌍",name:"Globo Mágico",     continent:"all",    desc:"¡Completaste todos los continentes!"},
+  {id:"brujula",emoji:"🧭",name:"Brújula Dorada",   continent:"bonus",  desc:"Por hacer una racha de 5 ¡Wow!"},
+  {id:"cohete", emoji:"🚀",name:"Cohete Espacial",  continent:"bonus",  desc:"100 respuestas correctas"},
+  {id:"corona", emoji:"👑",name:"Corona de Campeón",continent:"bonus",  desc:"Nivel Leyenda alcanzado"},
+  {id:"diamante",emoji:"💎",name:"Diamante Explorador",continent:"bonus",desc:"500 respuestas correctas totales"},
+];
+
+const LEVELS = [
+  {name:"Aprendiz",    icon:"🌱", xpNeeded:0},
+  {name:"Viajero",     icon:"🎒", xpNeeded:500},
+  {name:"Explorador",  icon:"🗺️", xpNeeded:1500},
+  {name:"Maestro",     icon:"🎓", xpNeeded:3500},
+  {name:"Leyenda",     icon:"👑", xpNeeded:7000},
+];
+
+// ═══════════════════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════════════════
+const SK = "juli_av2";
+const DEF = {
+  playerName:"",
+  xp:0,maxStreak:0,
+  unlocked:{america:true,europe:false,asia:false,africa:false,oceania:false},
+  rescued:{america:false,europe:false,asia:false,africa:false,oceania:false},
+  bestScores:{america:0,europe:0,asia:0,africa:0,oceania:0},
+  globalStats:{correct:0,wrong:0,bestScore:0,perCountry:{}},
+  figuritas:[],totalCorrect:0,
+};
+function dc(o){return JSON.parse(JSON.stringify(o))}
+function loadSave(){
+  try{const r=localStorage.getItem(SK);if(!r)return dc(DEF);return{...dc(DEF),...JSON.parse(r)}}
+  catch{return dc(DEF)}
+}
+function ws(){localStorage.setItem(SK,JSON.stringify(save))}
+let save=loadSave();
+
+// ═══════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════
+function shuffle(a){return[...a].sort(()=>Math.random()-.5)}
+function normalize(s){return s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  if(id!=="gameScreen"){stopTimer();lockedQuestion=false}
+}
+function setActiveNav(id){
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id)?.classList.add("active");
+}
+function hasFigurita(id){return save.figuritas.includes(id)}
+function addFigurita(id){if(!hasFigurita(id))save.figuritas.push(id)}
+
+// XP & LEVELS
+function getLevel(xp){
+  let lv=LEVELS[0];
+  for(const l of LEVELS)if(xp>=l.xpNeeded)lv=l;
+  return lv;
+}
+function getNextLevel(xp){
+  for(let i=0;i<LEVELS.length-1;i++)if(xp<LEVELS[i+1].xpNeeded)return LEVELS[i+1];
+  return null;
+}
+function xpProgress(xp){
+  const cur=getLevel(xp);const next=getNextLevel(xp);
+  if(!next)return 100;
+  return Math.round((xp-cur.xpNeeded)/(next.xpNeeded-cur.xpNeeded)*100);
+}
+
+// ═══════════════════════════════════════════════════════
+// BACKGROUND DECO
+// ═══════════════════════════════════════════════════════
+(function(){
+  const em=["🌍","🗺️","✈️","🧭","🌟","⭐","🎈","🎉","🌈","🏖️"];
+  const w=document.getElementById("bgDeco");
+  for(let i=0;i<18;i++){
+    const s=document.createElement("span");s.textContent=em[i%em.length];s.style.fontSize="1.6rem";
+    s.style.left=Math.random()*100+"%";s.style.animationDuration=(18+Math.random()*20)+"s";
+    s.style.animationDelay=(-Math.random()*20)+"s";w.appendChild(s);
+  }
+})();
+
+// ═══════════════════════════════════════════════════════
+// CONFETTI & SCORE POP
+// ═══════════════════════════════════════════════════════
+function launchConfetti(n=50){
+  const colors=["#ffd83d","#ff8c37","#ff6fb4","#3ecf5e","#3b9eff","#a855f7","#ff4f4f"];
+  for(let i=0;i<n;i++){
+    const el=document.createElement("div");el.className="confetti-piece";
+    el.style.left=Math.random()*100+"vw";el.style.top="-10px";
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.width=(8+Math.random()*8)+"px";el.style.height=(8+Math.random()*8)+"px";
+    el.style.borderRadius=Math.random()>.5?"50%":"2px";
+    el.style.animationDuration=(1.5+Math.random()*2)+"s";el.style.animationDelay=(Math.random()*.8)+"s";
+    document.body.appendChild(el);setTimeout(()=>el.remove(),3500);
+  }
+}
+function scorePop(text,color="#ffd83d"){
+  const el=document.createElement("div");el.className="score-pop";el.textContent=text;el.style.color=color;
+  el.style.left=(window.innerWidth/2-50)+"px";el.style.top="38%";
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1300);
+}
+
+// ═══════════════════════════════════════════════════════
+// NAME SCREEN
+// ═══════════════════════════════════════════════════════
+function initNameScreen(){
+  if(save.playerName){
+    document.getElementById("bottomNav").style.display="flex";
+    renderHome();showScreen("homeScreen");return;
+  }
+  showScreen("nameScreen");
+}
+document.getElementById("nameBtn").addEventListener("click",()=>{
+  const v=document.getElementById("nameInput").value.trim();
+  if(!v){document.getElementById("nameInput").focus();return}
+  save.playerName=v;ws();
+  document.getElementById("bottomNav").style.display="flex";
+  renderHome();showScreen("homeScreen");
+  launchConfetti(40);
+});
+document.getElementById("nameInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")document.getElementById("nameBtn").click();
+});
+
+// ═══════════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════════
+function renderHome(){
+  const lv=getLevel(save.xp);const next=getNextLevel(save.xp);
+  document.getElementById("passportName").textContent="¡Hola, "+save.playerName+"! 👋";
+  document.getElementById("xpLevel").textContent=lv.icon+" "+lv.name;
+  document.getElementById("xpBar").style.width=xpProgress(save.xp)+"%";
+  document.getElementById("xpLabel").textContent=save.xp+" / "+(next?next.xpNeeded:"MAX")+" XP";
+  document.getElementById("pstatCorrect").textContent=save.globalStats.correct||0;
+  document.getElementById("pstatBest").textContent=save.globalStats.bestScore||0;
+  document.getElementById("pstatStreak").textContent=save.maxStreak||0;
+
+  // Mini album
+  const ag=document.getElementById("albumGrid");ag.innerHTML="";
+  FIGURITAS.forEach(f=>{
+    const has=hasFigurita(f.id);const d=document.createElement("div");
+    d.className="figurita"+(has?" collected":" mystery");
+    d.textContent=has?f.emoji:"❓";d.title=has?f.name:"???";ag.appendChild(d);
+  });
+
+  // Continent grid
+  const cg=document.getElementById("continentGrid");cg.innerHTML="";
+  Object.keys(CONTINENTS).forEach(key=>{
+    const c=CONTINENTS[key];const unlocked=save.unlocked[key];const rescued=save.rescued[key];
+    const btn=document.createElement("button");
+    btn.className="cont-card cont-"+key+(unlocked?"":" cont-locked");
+    btn.innerHTML=`${!unlocked?'<div class="cont-lock">🔒</div>':""}${rescued?'<div class="cont-lock">✅</div>':""}
+      <span class="cont-icon">${c.icon}</span><div class="cont-name">${c.name}</div>
+      <div class="cont-prog">${unlocked?(rescued?c.mascot+" ¡Rescatado!":"Mejor: "+(save.bestScores[key]||0)+" pts"):"Bloqueado"}</div>`;
+    if(unlocked)btn.onclick=()=>startGame(key,"classic");
+    cg.appendChild(btn);
+  });
+
+  document.getElementById("continentSelectWrap").style.display="none";
+}
+
+function showContinentSelect(){
+  const w=document.getElementById("continentSelectWrap");
+  w.style.display=w.style.display==="none"?"block":"none";
+}
+
+// ═══════════════════════════════════════════════════════
+// STORY MODE
+// ═══════════════════════════════════════════════════════
+let storyQueue=["america","europe","asia","africa","oceania"];
+let storyCurrentIdx=0;
+
+function startStoryMode(){
+  // Find first unrescued
+  const order=["america","europe","asia","africa","oceania"];
+  storyCurrentIdx=order.findIndex(k=>!save.rescued[k]&&save.unlocked[k]);
+  if(storyCurrentIdx<0){
+    // All rescued!
+    alert("¡Ya rescataste a todos los animales! 🎉 ¡Sos un héroe!");return;
+  }
+  renderStoryScreen(order[storyCurrentIdx]);
+  showScreen("storyScreen");
+}
+
+function renderStoryScreen(continentKey){
+  const c=CONTINENTS[continentKey];
+  // Animals row
+  const row=document.getElementById("storyAnimalsRow");row.innerHTML="";
+  const order=["america","europe","asia","africa","oceania"];
+  order.forEach(k=>{
+    const cc=CONTINENTS[k];const div=document.createElement("div");
+    const isRescued=save.rescued[k];const isCurrent=k===continentKey;
+    div.className="story-animal"+(isRescued?" rescued":"")+(isCurrent?" current":"");
+    div.textContent=save.unlocked[k]?cc.mascot:"🔒";div.title=cc.mascotName;row.appendChild(div);
+  });
+  document.getElementById("missionAnimalBig").textContent=c.mascot;
+  document.getElementById("missionTitle").textContent="¡Rescatá a "+c.mascotName+"!";
+  document.getElementById("missionDesc").textContent=c.mission;
+  document.getElementById("startMissionBtn").onclick=()=>startGame(continentKey,"story");
+}
+
+// ═══════════════════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════════════════
+let timerInterval=null,timeLeft=12,timerSecs=12;
+const CIRC=2*Math.PI*22;
+
+function startTimer(){
+  stopTimer();timeLeft=timerSecs;updateTimerUI();
+  timerInterval=setInterval(()=>{timeLeft--;updateTimerUI();if(timeLeft<=3)setReaction("time");if(timeLeft<=0)timeExpired()},1000);
+}
+function stopTimer(){clearInterval(timerInterval);timerInterval=null}
+function updateTimerUI(){
+  const pct=timeLeft/timerSecs;
+  document.getElementById("timerCircle").style.strokeDashoffset=CIRC*(1-pct);
+  document.getElementById("timerCircle").style.stroke=pct<=.3?"#ff4f4f":pct<=.55?"#ffd83d":"#3ecf5e";
+  document.getElementById("timerNum").textContent=timeLeft;
+}
+function timeExpired(){
+  if(lockedQuestion)return;lockedQuestion=true;stopTimer();
+  lives--;streak=0;roundWrong++;attemptsOnQ=3;
+  touchStat(currentCountry.name,false);
+  setReaction("life");
+  document.querySelectorAll(".opt-btn").forEach(b=>{b.disabled=true;if(b.textContent===currentCountry.name)b.classList.add("opt-correct")});
+  save.globalStats.wrong++;ws();updateHUD();
+  if(lives<=0){setTimeout(goHome,1600);return}
+  setTimeout(nextQuestion,1400);
+}
+
+// ═══════════════════════════════════════════════════════
+// EXPLORER REACTIONS
+// ═══════════════════════════════════════════════════════
+const REACTIONS={
+  idle:  {face:"🧭",msg:"¡Vamos a explorar! 🗺️"},
+  correct:{face:"🥳",msg:"¡Genial! ¡Lo sabías! 🌟"},
+  streak3:{face:"🔥",msg:"¡RACHA! ¡Imparable! 🔥"},
+  streak5:{face:"🤩",msg:"¡¡INCREÍBLE!! ¡Sos el mejor! ⭐"},
+  wrong: {face:"😬",msg:"¡Casi! ¡La próxima! 💪"},
+  time:  {face:"😱",msg:"¡El tiempo! ¡Rápido! ⏰"},
+  life:  {face:"😰",msg:"¡Cuidado! Perdiste una vida 💔"},
+  lifeline:{face:"🤔",msg:"¡Buen uso del comodín! 🃏"},
+};
+function setReaction(key){
+  const r=REACTIONS[key]||REACTIONS.idle;
+  const face=document.getElementById("explorerFace");face.textContent=r.face;
+  face.style.transform="scale(1.35)";setTimeout(()=>face.style.transform="scale(1)",300);
+  document.getElementById("explorerBubble").textContent=r.msg;
+}
+
+// ═══════════════════════════════════════════════════════
+// LIFELINES
+// ═══════════════════════════════════════════════════════
+let ll5050=2,llHint=2;
+let currentOptions=[];// track option btns
+
+function resetLifelines(){
+  ll5050=2;llHint=2;updateLifelineUI();
+  document.getElementById("hintDisplay").textContent="";
+}
+function updateLifelineUI(){
+  const b5=document.getElementById("ll5050Btn");
+  const bh=document.getElementById("llHintBtn");
+  b5.disabled=ll5050<=0||lockedQuestion;
+  bh.disabled=llHint<=0||lockedQuestion;
+  document.getElementById("ll5050Count").textContent="×"+ll5050;
+  document.getElementById("llHintCount").textContent="×"+llHint;
+}
+
+function useLifeline5050(){
+  if(ll5050<=0||lockedQuestion)return;
+  ll5050--;
+  setReaction("lifeline");
+  // Eliminate 2 wrong options
+  const btns=[...document.querySelectorAll(".opt-btn")].filter(b=>!b.classList.contains("eliminated"));
+  const wrongs=btns.filter(b=>normalize(b.textContent)!==normalize(currentCountry.name));
+  shuffle(wrongs).slice(0,2).forEach(b=>{b.classList.add("eliminated")});
+  updateLifelineUI();
+}
+
+function useLifelineHint(){
+  if(llHint<=0||lockedQuestion)return;
+  llHint--;
+  setReaction("lifeline");
+  // Show first letter + length as underscores
+  const name=currentCountry.name;
+  const hint=name[0]+"_ ".repeat(name.length-1);
+  document.getElementById("hintDisplay").textContent=hint.trim();
+  updateLifelineUI();
+}
+
+// ═══════════════════════════════════════════════════════
+// QUEUE
+// ═══════════════════════════════════════════════════════
+function buildQueue(key){
+  const list=CONTINENTS[key].countries;
+  const w=list.map(c=>{const s=save.globalStats.perCountry[c.name]||{correct:0,wrong:0};return{c,w:Math.max(1,1+(s.wrong||0)-(s.correct||0))}});
+  w.sort((a,b)=>b.w-a.w+(Math.random()-.5)*.5);return w.map(x=>x.c);
+}
+let questionQueue=[];
+function getNext(){if(!questionQueue.length)questionQueue=buildQueue(currentContinent);return questionQueue.shift()}
+
+// ═══════════════════════════════════════════════════════
+// GAME
+// ═══════════════════════════════════════════════════════
+let currentContinent="america",currentCountry=null,gameMode="classic";
+let correctCount=0,lives=3,attemptsOnQ=0,streak=0,roundWrong=0,score=0;
+let lockedQuestion=false;
+const GOAL=10;
+
+function startGame(key,mode){
+  currentContinent=key;gameMode=mode;currentCountry=null;
+  questionQueue=buildQueue(key);
+  correctCount=0;lives=3;attemptsOnQ=0;streak=0;roundWrong=0;score=0;
+  lockedQuestion=false;timerSecs=12;
+  resetLifelines();
+  document.getElementById("gameContinentName").textContent=
+    (mode==="story"?"🎭 ":"🗺️ ")+CONTINENTS[key].name;
+  document.getElementById("hintDisplay").textContent="";
+  setReaction("idle");updateHUD();nextQuestion();
+  showScreen("gameScreen");
+}
+
+function updateHUD(){
+  const hearts=lives>0?"❤️".repeat(lives):"💀";
+  document.getElementById("hudLives").textContent=hearts;
+  document.getElementById("hudScore").textContent=score;
+  const pct=correctCount/GOAL*100;
+  document.getElementById("gameProgFill").style.width=pct+"%";
+  document.getElementById("gameProgLabel").textContent=correctCount+" / "+GOAL;
+  updateLifelineUI();
+}
+
+function touchStat(name,ok){
+  if(!save.globalStats.perCountry[name])save.globalStats.perCountry[name]={correct:0,wrong:0};
+  if(ok){save.globalStats.perCountry[name].correct++;save.globalStats.correct++}
+  else{save.globalStats.perCountry[name].wrong++;save.globalStats.wrong++}
+}
+
+function nextQuestion(){
+  attemptsOnQ=0;lockedQuestion=false;
+  document.getElementById("hintDisplay").textContent="";
+  currentCountry=getNext();renderQuestion();startTimer();updateLifelineUI();
+}
+
+function renderQuestion(){
+  const el=document.getElementById("flagEmoji");
+  el.style.animation="none";requestAnimationFrame(()=>{el.style.animation="";el.textContent=currentCountry.flag});
+  const list=CONTINENTS[currentContinent].countries;
+  const dist=shuffle(list.filter(c=>c.name!==currentCountry.name)).slice(0,3);
+  const opts=shuffle([currentCountry.name,...dist.map(c=>c.name)]);
+  const grid=document.getElementById("optionsGrid");grid.innerHTML="";
+  currentOptions=[];
+  const colors=[["#ff8c37","#c2410c"],["#3ecf5e","#15803d"],["#3b9eff","#1d4ed8"],["#a855f7","#6d28d9"]];
+  opts.forEach((name,i)=>{
+    const btn=document.createElement("button");btn.className="opt-btn";
+    btn.style.background=`linear-gradient(135deg,${colors[i][0]},${colors[i][1]})`;
+    btn.style.boxShadow=`0 5px 0 ${colors[i][1]}`;
+    btn.textContent=name;btn.onclick=()=>checkAnswer(name,btn);
+    grid.appendChild(btn);currentOptions.push(btn);
+  });
+  updateHUD();
+}
+
+function checkAnswer(answer,btn){
+  if(lockedQuestion)return;lockedQuestion=true;stopTimer();
+  document.getElementById("hintDisplay").textContent="";
+  const correct=normalize(answer)===normalize(currentCountry.name);
+  document.querySelectorAll(".opt-btn").forEach(b=>{b.disabled=true;if(b.textContent===currentCountry.name&&!correct)b.classList.add("opt-correct")});
+
+  if(correct){
+    btn.classList.add("opt-correct");
+    correctCount++;streak++;
+    save.totalCorrect=(save.totalCorrect||0)+1;
+    if(streak>save.maxStreak)save.maxStreak=streak;
+    touchStat(currentCountry.name,true);
+
+    const spd=Math.round((timeLeft/timerSecs)*120);
+    const stk=Math.min(streak*40,400);
+    const xpGained=10+Math.floor(spd/10)+Math.floor(stk/20);
+    const pts=100+spd+stk;
+    score+=pts;save.xp=(save.xp||0)+xpGained;
+    if(score>save.globalStats.bestScore)save.globalStats.bestScore=score;
+    if(score>(save.bestScores[currentContinent]||0))save.bestScores[currentContinent]=score;
+
+    // Level up check
+    const oldLv=getLevel(save.xp-xpGained);const newLv=getLevel(save.xp);
+    if(newLv.name!==oldLv.name)scorePop("⬆️ ¡"+newLv.icon+" "+newLv.name+"!","#a855f7");
+
+    // Figuritas bonus
+    if(streak>=5&&!hasFigurita("brujula")){addFigurita("brujula")}
+    if(save.totalCorrect>=500&&!hasFigurita("diamante")){addFigurita("diamante")}
+    if(save.totalCorrect>=100&&!hasFigurita("cohete")){addFigurita("cohete")}
+    if(newLv.name==="Leyenda"&&!hasFigurita("corona")){addFigurita("corona")}
+
+    if(streak>=5)setReaction("streak5");
+    else if(streak>=3)setReaction("streak3");
+    else setReaction("correct");
+
+    scorePop("+"+pts+"⭐",streak>=3?"#ff8c37":"#ffd83d");
+    if(streak>=3)launchConfetti(streak>=5?50:22);
+    ws();updateHUD();
+    setTimeout(()=>{if(correctCount>=GOAL)completedContinent();else nextQuestion()},streak>=3?950:700);
+  } else {
+    btn.classList.add("opt-wrong");attemptsOnQ++;streak=0;lives--;
+    touchStat(currentCountry.name,false);save.globalStats.wrong++;
+    setReaction(lives>0?"wrong":"life");ws();updateHUD();
+    if(lives<=0){setTimeout(goHome,1600);return}
+    if(attemptsOnQ<3){setTimeout(()=>{lockedQuestion=false;renderQuestion();startTimer();updateLifelineUI()},920)}
+    else setTimeout(nextQuestion,1150);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// CONTINENT COMPLETE
+// ═══════════════════════════════════════════════════════
+function completedContinent(){
+  stopTimer();
+  const key=currentContinent;const c=CONTINENTS[key];
+  const xpBonus=200;save.xp=(save.xp||0)+xpBonus;
+
+  if(gameMode==="story"){
+    save.rescued[key]=true;
+    const nextKey=c.next;if(nextKey)save.unlocked[nextKey]=true;
+    // Award figurita
+    const figMap={america:"loro",europe:"aguila",asia:"panda",africa:"leon",oceania:"canguro"};
+    addFigurita(figMap[key]);
+    if(Object.keys(CONTINENTS).every(k=>save.rescued[k])&&!hasFigurita("globo"))addFigurita("globo");
+  } else {
+    const nextKey=c.next;if(nextKey)save.unlocked[nextKey]=true;
+  }
+  ws();launchConfetti(90);
+
+  const stamp=document.getElementById("winStamp");
+  stamp.textContent=c.stamp.emoji;stamp.style.borderColor=c.stamp.border;stamp.style.background=c.stamp.bg;
+  document.getElementById("winTitle").textContent=(gameMode==="story"?"🎭 ¡"+c.mascotName+" rescatado!":"🏆 ¡"+c.name+" completado!");
+  document.getElementById("winText").textContent=c.next?"¡Se desbloqueó "+CONTINENTS[c.next].name+"! 🎉":"¡Completaste todos los continentes! 🌍";
+  document.getElementById("winScore").textContent="⭐ "+score+" pts";
+  document.getElementById("winXP").textContent="+"+xpBonus+" XP bonus de completar";
+  document.getElementById("winPackBtn").onclick=()=>openPack(key);
+  showScreen("winScreen");
+}
+
+// ═══════════════════════════════════════════════════════
+// PACK OPENING
+// ═══════════════════════════════════════════════════════
+function openPack(continentKey){
+  const figMap={america:"loro",europe:"aguila",asia:"panda",africa:"leon",oceania:"canguro"};
+  const fid=figMap[continentKey];
+  const fig=FIGURITAS.find(f=>f.id===fid)||FIGURITAS[0];
+  const overlay=document.getElementById("packOverlay");
+  const env=document.getElementById("envelope");
+  const card=document.getElementById("envCard");
+  env.classList.remove("open");card.textContent="❓";
+  document.getElementById("packFigName").textContent="";
+  document.getElementById("packFigDesc").textContent="";
+  document.getElementById("packHint").style.display="block";
+  document.getElementById("packContinue").style.display="none";
+  overlay.classList.add("show");let opened=false;
+  env.onclick=()=>{
+    if(opened)return;opened=true;env.classList.add("open");card.textContent=fig.emoji;
+    document.getElementById("packHint").style.display="none";
+    setTimeout(()=>{
+      document.getElementById("packFigName").textContent="¡"+fig.name+"!";
+      document.getElementById("packFigDesc").textContent=fig.desc;
+      document.getElementById("packContinue").style.display="inline-block";
+      launchConfetti(35);
+    },800);
+  };
+  document.getElementById("packContinue").onclick=()=>{overlay.classList.remove("show");goHome()};
+}
+
+// ═══════════════════════════════════════════════════════
+// CUTSCENE (story rescue moment)
+// ═══════════════════════════════════════════════════════
+function showCutscene(continentKey,onDone){
+  const c=CONTINENTS[continentKey];
+  document.getElementById("cutsceneAnimal").textContent=c.mascot;
+  document.getElementById("cutsceneTitle").textContent="¡"+c.mascotName+" rescatado!";
+  document.getElementById("cutsceneText").textContent=c.mascotDesc+" ¡Gracias a vos ahora está libre!";
+  const overlay=document.getElementById("cutsceneOverlay");overlay.classList.add("show");
+  launchConfetti(60);
+  document.getElementById("cutsceneBtn").onclick=()=>{overlay.classList.remove("show");if(onDone)onDone()};
+}
+
+// ═══════════════════════════════════════════════════════
+// ALBUM
+// ═══════════════════════════════════════════════════════
+function renderAlbumFull(){
+  const wrap=document.getElementById("albumFull");wrap.innerHTML="";
+  const groups={"america":"🌎 América","europe":"🌍 Europa","asia":"🌏 Asia","africa":"🌍 África","oceania":"🌊 Oceanía","all":"🌟 Especiales","bonus":"🏅 Logros"};
+  Object.entries(groups).forEach(([ck,label])=>{
+    const figs=FIGURITAS.filter(f=>f.continent===ck);if(!figs.length)return;
+    const sec=document.createElement("div");sec.style.marginBottom="20px";
+    sec.innerHTML=`<div class="section-title">${label}</div>`;
+    const row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:12px;";
+    figs.forEach(f=>{
+      const has=hasFigurita(f.id);const card=document.createElement("div");
+      card.style.cssText=`width:88px;text-align:center;background:${has?"#fffbeb":"#f8fafc"};border-radius:16px;padding:10px 6px;border:3px solid ${has?"#fbbf24":"#e5e7eb"};${has?"box-shadow:0 4px 8px rgba(251,191,36,.3)":""}`;
+      card.innerHTML=`<div style="font-size:2.3rem;${has?"":"filter:grayscale(1) brightness(.35)"}">${f.emoji}</div><div style="font-size:.68rem;font-weight:800;color:${has?"#92400e":"#94a3b8"};margin-top:4px">${has?f.name:"???"}</div>`;
+      row.appendChild(card);
+    });
+    sec.appendChild(row);wrap.appendChild(sec);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════
+function goHome(){stopTimer();lockedQuestion=false;renderHome();showScreen("homeScreen");setActiveNav("navHome")}
+function confirmGoHome(){
+  if(confirm("¿Volver al mapa? Perderás el progreso de esta ronda.")){goHome()}
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+initNameScreen();
+</script>
+
+</body>
+</html>
